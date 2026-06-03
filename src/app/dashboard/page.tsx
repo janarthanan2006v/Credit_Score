@@ -1,11 +1,10 @@
 "use client";
 
 import React from 'react';
+import Link from 'next/link';
 import { CreditScoreGauge } from '@/components/visuals/credit-score-gauge';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { 
-  LineChart, 
-  Line, 
   AreaChart, 
   Area, 
   XAxis, 
@@ -19,7 +18,16 @@ import {
 } from 'recharts';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { ArrowUpRight, ArrowDownRight, TrendingUp, Wallet, CreditCard, Landmark, FileText } from 'lucide-react';
+import { Separator } from '@/components/ui/separator';
+import { 
+  TrendingUp, 
+  Wallet, 
+  CreditCard, 
+  Landmark, 
+  FileText, 
+  Lightbulb 
+} from 'lucide-react';
+import { cn } from '@/lib/utils';
 
 const scoreHistory = [
   { name: 'Jan', score: 710 },
@@ -50,15 +58,19 @@ export default function Dashboard() {
           <CardContent className="p-8 relative">
             <div className="flex flex-col md:flex-row items-center gap-12">
               <div className="flex-1 space-y-4">
-                <Badge className="bg-success text-white">Score Improved</Badge>
+                <Badge className="bg-green-500 text-white border-none">Score Improved</Badge>
                 <h2 className="text-3xl font-headline font-bold">Excellent credit, John!</h2>
                 <p className="text-muted-foreground max-w-md">
-                  Your score increased by <span className="text-success font-bold">+27 pts</span> this month. 
+                  Your score increased by <span className="text-green-500 font-bold">+27 pts</span> this month. 
                   You're in the top 5% of all applicants.
                 </p>
                 <div className="flex gap-4 pt-4">
-                  <Button className="bg-primary hover:bg-primary/90">Recalculate AI Score</Button>
-                  <Button variant="outline">View Detailed Report</Button>
+                  <Link href="/dashboard/calculator">
+                    <Button className="bg-primary hover:bg-primary/90">Recalculate AI Score</Button>
+                  </Link>
+                  <Link href="/dashboard/reports">
+                    <Button variant="outline">View Detailed Report</Button>
+                  </Link>
                 </div>
               </div>
               <CreditScoreGauge score={782} className="shrink-0" />
@@ -121,8 +133,8 @@ export default function Dashboard() {
                 <CardTitle>Credit Score Trend</CardTitle>
                 <CardDescription>12-month performance overview</CardDescription>
               </div>
-              <Badge variant="outline" className="gap-1">
-                <TrendingUp className="w-3 h-3 text-success" />
+              <Badge variant="outline" className="gap-1 border-green-500/50 text-green-500">
+                <TrendingUp className="w-3 h-3" />
                 +8.2% Growth
               </Badge>
             </div>
@@ -191,17 +203,19 @@ export default function Dashboard() {
       {/* Quick Actions Row */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {[
-          { icon: CreditCard, label: "Loan Eligibility", color: "bg-primary" },
-          { icon: TrendingUp, label: "View Risk Report", color: "bg-secondary" },
-          { icon: Lightbulb, label: "AI Recommendations", color: "bg-accent" },
-          { icon: FileText, label: "Download PDF", color: "bg-muted" },
+          { icon: CreditCard, label: "Loan Eligibility", href: "/dashboard/loans", color: "bg-primary" },
+          { icon: TrendingUp, label: "View Risk Report", href: "/dashboard/risk", color: "bg-secondary" },
+          { icon: Lightbulb, label: "AI Recommendations", href: "/dashboard/recommendations", color: "bg-accent" },
+          { icon: FileText, label: "Download PDF", href: "/dashboard/reports", color: "bg-muted text-foreground" },
         ].map((action, i) => (
-          <Button key={i} variant="outline" className="h-24 flex flex-col items-center justify-center gap-2 hover:bg-accent group">
-            <div className={cn("p-2 rounded-lg text-white transition-transform group-hover:scale-110", action.color)}>
-              <action.icon className="w-5 h-5" />
-            </div>
-            <span className="text-xs font-bold uppercase tracking-widest">{action.label}</span>
-          </Button>
+          <Link key={i} href={action.href} className="w-full">
+            <Button variant="outline" className="h-24 w-full flex flex-col items-center justify-center gap-2 hover:bg-accent group">
+              <div className={cn("p-2 rounded-lg transition-transform group-hover:scale-110", action.color, action.label === "Download PDF" ? "" : "text-white")}>
+                <action.icon className="w-5 h-5" />
+              </div>
+              <span className="text-xs font-bold uppercase tracking-widest">{action.label}</span>
+            </Button>
+          </Link>
         ))}
       </div>
     </div>

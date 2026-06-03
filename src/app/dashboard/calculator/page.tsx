@@ -9,6 +9,7 @@ import { Label } from '@/components/ui/label';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { CreditScoreGauge } from '@/components/visuals/credit-score-gauge';
 import { Badge } from '@/components/ui/badge';
+import { Separator } from '@/components/ui/separator';
 import { Info, Sparkles, RefreshCw } from 'lucide-react';
 
 export default function CalculatorPage() {
@@ -138,7 +139,7 @@ export default function CalculatorPage() {
               <div className="w-full mt-12 space-y-4">
                 <div className="flex justify-between items-center text-sm">
                   <span className="text-muted-foreground">Risk Tier</span>
-                  <Badge className={score > 700 ? "bg-success" : "bg-warning"}>
+                  <Badge className={score > 700 ? "bg-green-500" : "bg-orange-500"}>
                     {score > 750 ? "Very Low" : score > 650 ? "Low" : "Medium"}
                   </Badge>
                 </div>
@@ -162,8 +163,8 @@ export default function CalculatorPage() {
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
-              <div className="p-3 rounded-lg bg-success/10 border border-success/20 text-xs flex gap-3">
-                <span className="font-bold text-success">+42 pts</span>
+              <div className="p-3 rounded-lg bg-green-500/10 border border-green-500/20 text-xs flex gap-3">
+                <span className="font-bold text-green-500">+42 pts</span>
                 <p>Excellent payment history maintained consistently.</p>
               </div>
               <div className="p-3 rounded-lg bg-destructive/10 border border-destructive/20 text-xs flex gap-3">

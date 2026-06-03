@@ -1,0 +1,62 @@
+
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Stored user information and their aggregate financial status.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "The unique Firebase Auth UID." },
+        "displayName": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "currentCreditScore": { "type": "number", "description": "The latest calculated credit score." },
+        "riskTier": { "type": "string", "enum": ["Low", "Medium", "High", "Very High"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email"]
+    },
+    "CreditScoreHistory": {
+      "title": "Credit Score History",
+      "description": "Historical records of a user's credit score over time.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "score": { "type": "number" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "score", "timestamp"]
+    },
+    "FinancialRecommendation": {
+      "title": "Financial Recommendation",
+      "description": "AI-generated recommendations for improving credit health.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "category": { "type": "string" },
+        "priority": { "type": "string", "enum": ["Low", "Medium", "High"] },
+        "impact": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "description"]
+    }
+  },
+  "auth": {
+    "providers": ["password"]
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/backend/entities/UserProfile" },
+      "description": "User profile data."
+    },
+    "/users/{userId}/score_history/{historyId}": {
+      "schema": { "$ref": "#/backend/entities/CreditScoreHistory" },
+      "description": "Historical score points for the user's trend chart."
+    },
+    "/users/{userId}/recommendations/{recId}": {
+      "schema": { "$ref": "#/backend/entities/FinancialRecommendation" },
+      "description": "Personalized AI-driven recommendations."
+    }
+  }
+}

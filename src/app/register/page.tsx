@@ -1,10 +1,11 @@
+
 "use client";
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { createUserWithEmailAndPassword } from 'firebase/auth';
-import { useAuth } from '@/firebase';
+import { useAuth, useUser } from '@/firebase';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -19,8 +20,15 @@ export default function RegisterPage() {
   const [confirmPassword, setConfirmPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const auth = useAuth();
+  const { user, loading: userLoading } = useUser();
   const router = useRouter();
   const { toast } = useToast();
+
+  useEffect(() => {
+    if (!userLoading && user) {
+      router.push('/dashboard');
+    }
+  }, [user, userLoading, router]);
 
   const handleRegister = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -35,9 +43,22 @@ export default function RegisterPage() {
       return;
     }
 
+    if (password.length < 6) {
+      toast({
+        variant: "destructive",
+        title: "Registration Error",
+        description: "Password must be at least 6 characters.",
+      });
+      return;
+    }
+
     setLoading(true);
     try {
       await createUserWithEmailAndPassword(auth, email, password);
+      toast({
+        title: "Account Created",
+        description: "Welcome to CreditWise AI! Let's get started.",
+      });
       router.push('/dashboard');
     } catch (error: any) {
       toast({
@@ -49,6 +70,14 @@ export default function RegisterPage() {
       setLoading(false);
     }
   };
+
+  if (userLoading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <Loader2 className="w-8 h-8 animate-spin text-primary" />
+      </div>
+    );
+  }
 
   return (
     <div className="relative min-h-screen flex items-center justify-center p-6">
@@ -75,7 +104,7 @@ export default function RegisterPage() {
                 value={email} 
                 onChange={(e) => setEmail(e.target.value)}
                 required
-                className="bg-white/5 border-white/10"
+                className="bg-white/5 border-white/10 text-white placeholder:text-white/30"
               />
             </div>
             <div className="space-y-2">
@@ -86,7 +115,7 @@ export default function RegisterPage() {
                 value={password} 
                 onChange={(e) => setPassword(e.target.value)}
                 required
-                className="bg-white/5 border-white/10"
+                className="bg-white/5 border-white/10 text-white"
               />
             </div>
             <div className="space-y-2">
@@ -97,14 +126,23 @@ export default function RegisterPage() {
                 value={confirmPassword} 
                 onChange={(e) => setConfirmPassword(e.target.value)}
                 required
-                className="bg-white/5 border-white/10"
+                className="bg-white/5 border-white/10 text-white"
               />
             </div>
           </CardContent>
           <CardFooter className="flex flex-col gap-4">
             <Button type="submit" className="w-full h-11 bg-primary hover:bg-primary/90" disabled={loading}>
-              {loading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Sparkles className="mr-2 h-4 w-4" />}
-              {loading ? "Creating Account..." : "Join Now"}
+              {loading ? (
+                <>
+                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                  Creating Account...
+                </>
+              ) : (
+                <>
+                  <Sparkles className="mr-2 h-4 w-4" />
+                  Join Now
+                </>
+              )}
             </Button>
             <p className="text-sm text-center text-white/40">
               Already have an account?{' '}

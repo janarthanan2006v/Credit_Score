@@ -28,10 +28,10 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
               <Settings className="w-5 h-5" />
             </Button>
             <div className="w-px h-6 bg-border mx-2" />
-            <Button variant="outline" size="sm" className="gap-2">
-              <User className="w-4 h-4" />
-              Account
-            </Button>
+            <div className="flex items-center gap-2 px-3 py-1 bg-muted/50 rounded-full border border-border">
+              <User className="w-4 h-4 text-primary" />
+              <span className="text-xs font-semibold">Demo Access</span>
+            </div>
           </div>
         </header>
 

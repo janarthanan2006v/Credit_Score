@@ -2,9 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { usePathname, useRouter } from 'next/navigation';
-import { signOut } from 'firebase/auth';
-import { useAuth } from '@/firebase';
+import { usePathname } from 'next/navigation';
 import { 
   LayoutDashboard, 
   Calculator, 
@@ -15,7 +13,7 @@ import {
   FileText, 
   Settings, 
   User, 
-  LogOut,
+  Home,
   ChevronLeft,
   ChevronRight,
   TrendingUp
@@ -24,7 +22,6 @@ import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { useToast } from '@/hooks/use-toast';
 
 const navItems = [
   { icon: LayoutDashboard, label: 'Dashboard', href: '/dashboard' },
@@ -39,27 +36,7 @@ const navItems = [
 
 export function Sidebar() {
   const pathname = usePathname();
-  const router = useRouter();
-  const auth = useAuth();
-  const { toast } = useToast();
   const [collapsed, setCollapsed] = React.useState(false);
-
-  const handleLogout = async () => {
-    try {
-      await signOut(auth);
-      toast({
-        title: "Signed out",
-        description: "You have been successfully logged out.",
-      });
-      router.push('/login');
-    } catch (error: any) {
-      toast({
-        variant: "destructive",
-        title: "Logout failed",
-        description: error.message,
-      });
-    }
-  };
 
   return (
     <aside className={cn(
@@ -100,21 +77,22 @@ export function Sidebar() {
           </Avatar>
           {!collapsed && (
             <div className="flex flex-col">
-              <span className="text-sm font-semibold">John Doe</span>
-              <span className="text-xs text-muted-foreground">CW-847291</span>
+              <span className="text-sm font-semibold">Demo User</span>
+              <span className="text-xs text-muted-foreground">CW-GUEST</span>
             </div>
           )}
         </div>
 
-        <Button 
-          variant="ghost" 
-          size="sm" 
-          className={cn("w-full justify-start gap-3", collapsed && "justify-center")}
-          onClick={handleLogout}
-        >
-          <LogOut className="w-5 h-5" />
-          {!collapsed && <span>Logout</span>}
-        </Button>
+        <Link href="/">
+          <Button 
+            variant="ghost" 
+            size="sm" 
+            className={cn("w-full justify-start gap-3", collapsed && "justify-center")}
+          >
+            <Home className="w-5 h-5" />
+            {!collapsed && <span>Exit to Home</span>}
+          </Button>
+        </Link>
       </div>
 
       <button 

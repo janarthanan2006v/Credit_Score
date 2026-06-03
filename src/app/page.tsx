@@ -19,10 +19,9 @@ export default function LandingPage() {
           <span className="font-headline text-xl font-bold tracking-tight text-white">CreditWise AI</span>
         </div>
         <div className="flex items-center gap-6">
-          <Link href="/login" className="text-sm font-medium text-white/70 hover:text-white transition-colors">Login</Link>
-          <Link href="/register">
+          <Link href="/dashboard">
             <Button variant="default" className="bg-primary hover:bg-primary/90 text-white border-none">
-              Get Started
+              Enter Dashboard
             </Button>
           </Link>
         </div>
@@ -41,7 +40,7 @@ export default function LandingPage() {
         </p>
 
         <div className="flex flex-col md:flex-row gap-6 mb-24">
-          <Link href="/register">
+          <Link href="/dashboard">
             <Button size="lg" className="h-14 px-8 text-lg font-semibold bg-primary hover:bg-primary/90">
               Check My Credit Score <ArrowRight className="ml-2 w-5 h-5" />
             </Button>
